@@ -1,0 +1,45 @@
+.coche-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+.coche-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 200px;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.coche-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.coche-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.coche-info {
+  padding: 10px;
+}
+
+.coche-info h3 {
+  margin: 5px 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.coche-info p {
+  margin: 2px 0;
+  color: #666;
+  font-size: 14px;
+}
