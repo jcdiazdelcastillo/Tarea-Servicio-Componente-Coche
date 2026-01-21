@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { findIndex } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -30,6 +31,29 @@ export class ServicioCocheService {
 
   getCoches(){
     return this.listaCoches;
+  }
+
+  addCoches(name: string, precio: number, imagen:string){
+    const nuevoCoche={id: this.listaCoches.length+1, nombre: name, precio: precio, imagen: imagen};
+    this.listaCoches.push(nuevoCoche);
+  }
+
+  deleteCoche(id:number){
+   // const index=this.listaCoches.indexOf(id);
+   // this.listaCoches.splice(id-1, 1);
+
+    this.listaCoches = this.listaCoches.filter(coche => coche.id !== id);
+
+  }
+
+  //MÉTODO PARA BUSCAR EL COCHE EN VEZ DE PASAR TODO EL OBJETO EN EL *NGFOR. COMENTADO TODO EL PROCESO ANTERIOR
+  obtenerCoche(id:number){ //obtiene el coche por id para ponerlo en el input de modificar
+    return this.listaCoches.find(coche=>coche.id ==id); //me filtra y me devuelve el coche que le coincida el id. Find devuelve objeto directamente
+  }
+
+  updateCoche(id:number, nombre:string, precio:number, img:string){
+    const index=this.listaCoches.findIndex(coche => coche.id == id);
+    this.listaCoches[index]={id: id, nombre: nombre, precio: precio, imagen: img};
   }
 
 }

@@ -1,12 +1,37 @@
 <h2>Listado Coches: </h2>
 
 <div class="coche-container">
+  
   <div class="coche-card" *ngFor="let coche of listaCoche">
+    
     <img [src]="coche.imagen" alt="{{coche.nombre}}">
     <div class="coche-info">
+      <img src="../assets/img/editar.png" alt="Editar" (click)="obtenerCocheSeleccionado(coche)"> <!-- SI QUISIERAMOS BUSCARPOR ID EN VEZ DE PASAR TODO EL OBJETO, DEBERÍAMOS DE LLAMAR A OBTENERCOCHE(COCHE.ID)-->
+      <img src="../assets/img/basura.png" alt="eliminar" (click)="deleteCoche(coche.id)">
       <h3>{{coche.nombre}}</h3>
       <p>ID: {{coche.id}}</p>
       <p>Precio: {{coche.precio}} €</p>
     </div>
   </div>
 </div>
+
+<h2>Lista de Coche - Formularios</h2>
+
+<label for="nombre">Nombre/Marca</label>
+<input type="text" id="nombre" [(ngModel)]="nombre">
+<label for="precio">Precio</label>
+<input type="text" id="precio" [(ngModel)]="precio">
+<label for="imagen">Imagen</label>
+<input type="text" id="imagen" [(ngModel)]="imagen">
+<button (click)="addCoche()">Añadir</button>
+
+<h2 id="formEditar"> EDITAR COCHE</h2>
+<label for="nombre">Nombre: </label>
+<input type="text" id="nombre" [(ngModel)]="cocheSeleccionado.nombre">
+<label for="precio">Precio: </label>
+<input type="text" id="precio" [(ngModel)]="cocheSeleccionado.precio">
+<label for="imagen">imagen: </label>
+<input type="text" id="imagen" [(ngModel)]="cocheSeleccionado.imagen">
+<button (click)="updateCoche(cocheSeleccionado.id)">Modificar</button>
+<!-- SI QUISIERA HACER DE LA FORMA BUSCAR EL COCHE EN VEZ DE PASAR TODO EL OBJETO COCHE, DEBERÍAMOS DE ACCEDER A 
+ cocheBuscado.nombre, .precio, .imagen. En el buttin sería updateCoche(cocheBuscado.id)-->
