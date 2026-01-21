@@ -4,9 +4,9 @@
   <div class="coche-card" *ngFor="let coche of listaCoche">
     <img [src]="coche.imagen" alt="{{coche.nombre}}">
     <div class="coche-info">
-      <h3>{{ coche.nombre }}</h3>
-      <p>ID: {{ coche.id }}</p>
-      <p>Precio: {{ coche.precio }} €</p>
+      <h3>{{coche.nombre}}</h3>
+      <p>ID: {{coche.id}}</p>
+      <p>Precio: {{coche.precio}} €</p>
     </div>
   </div>
 </div>
